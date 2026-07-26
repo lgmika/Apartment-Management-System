@@ -17,8 +17,8 @@ function backendServerPlugin() {
     configureServer() {
       const backendPath = path.resolve(__dirname, 'backend')
       
-      console.log('\n🚀 Starting Python backend server...\n')
-      console.log('📁 Backend path:', backendPath)
+      console.log('\nStarting Python backend server...\n')
+      console.log('Backend path:', backendPath)
       
       // For Windows, use python
       backendProcess = spawn('python', ['run.py'], {
@@ -28,19 +28,15 @@ function backendServerPlugin() {
       })
 
       backendProcess.on('error', (err) => {
-        console.error('❌ Failed to start backend server:', err)
-        console.log('💡 Make sure Python is installed and in PATH')
-        console.log('💡 Try running: cd backend && python run.py')
+        console.error('Failed to start backend server:', err)
       })
 
       backendProcess.on('exit', (code) => {
         if (code !== null && code !== 0) {
-          console.error(`❌ Backend server exited with code ${code}`)
+          console.error(`Backend server exited with code ${code}`)
         }
       })
 
-      console.log('✅ Backend server started on http://localhost:8000')
-      console.log('📚 API docs available at http://localhost:8000/docs\n')
     },
     closeBundle() {
       // Kill backend server when Vite closes
